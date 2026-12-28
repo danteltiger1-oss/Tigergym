@@ -2,7 +2,7 @@
 
 Official unified website and integrated Admin CMS for **Tiger Gym Equipment Supplier** (Nairobi, Kenya) — commercial & home gym equipment supplier across Kenya & East Africa.
 
-- **Live Website (GitHub Pages):** https://danteltiger1-oss.github.io/Tigergym/
+- **Live Website:** https://tigergym.co.ke
 - **Phone / WhatsApp:** +254 769 089 673
 - **Email:** danteltiger1@gmail.com
 - **Showroom:** Mombasa Road Commercial Hub, Nairobi, Kenya

@@ -132,7 +132,7 @@
             metaDescription: "Kenya's trusted supplier of 11-gauge commercial gym equipment, AC treadmills, power racks, hex dumbbells, rubber flooring, 3D gym layouts, and nationwide installation. Call +254 769 089 673.",
             keywords: "gym equipment Kenya, commercial gym equipment Nairobi, power racks Kenya, commercial treadmill Kenya, dumbbells Nairobi, turnkey gym installation East Africa",
             ogImage: "assets/images/banner-showroom.jpg",
-            canonicalBase: "https://tigergymequipment.co.ke",
+            canonicalBase: "https://tigergym.co.ke",
             gaId: ""
         },
         ctaBanner: {
@@ -841,7 +841,7 @@
     function updateSeoPreview() {
         var t = (document.getElementById("cmsSeoTitle").value || "").trim();
         var d = (document.getElementById("cmsSeoDesc").value || "").trim();
-        var u = (document.getElementById("cmsSeoCanonical").value || "https://tigergymequipment.co.ke").trim();
+        var u = (document.getElementById("cmsSeoCanonical").value || "https://tigergym.co.ke").trim();
         document.getElementById("seoPrevTitle").textContent = t || "Tiger Gym Equipment Supplier";
         document.getElementById("seoPrevDesc").textContent = d || "Commercial & home gym equipment in Kenya.";
         document.getElementById("seoPrevUrl").textContent = u;
