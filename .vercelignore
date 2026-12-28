@@ -11,3 +11,6 @@ _redirects
 *.log
 README.md
 contact.php
+
+.env.local
+.env
