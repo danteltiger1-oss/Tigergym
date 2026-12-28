@@ -4,6 +4,10 @@ __pycache__/
 *$py.class
 *.tmp
 
+# Node / Vercel Local Cache
+node_modules/
+.vercel/
+
 # Private API Keys & Secrets (NEVER commit)
 .tiger-secrets.json
 .env

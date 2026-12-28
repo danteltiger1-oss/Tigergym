@@ -78,11 +78,6 @@
         return JSON.parse(JSON.stringify(val));
     }
 
-    function isLocalApiHost() {
-        var h = window.location.hostname || "";
-        return h === "127.0.0.1" || h === "localhost";
-    }
-
     function getCurrentPageName() {
         var path = (window.location.pathname || "").replace(/\/+$/, "");
         var seg = path.split("/").pop() || "";
@@ -166,25 +161,32 @@
     function fetchDiskContent() {
         var opts = { cache: "no-store" };
         if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
-            opts.signal = AbortSignal.timeout(4000);
+            opts.signal = AbortSignal.timeout(4500);
         }
-        return fetch("assets/data/site-content.json", opts)
+        var apiUrl = isAdminPage() ? "/api/site-content?scope=admin" : "/api/site-content";
+        return fetch(apiUrl, opts)
             .then(function (res) {
-                if (!res.ok) throw new Error("HTTP " + res.status);
+                if (!res.ok) throw new Error("API HTTP " + res.status);
                 return res.json();
             })
-            .catch(function () { return null; });
+            .catch(function () {
+                return fetch("assets/data/site-content.json", opts)
+                    .then(function (res) {
+                        if (!res.ok) throw new Error("HTTP " + res.status);
+                        return res.json();
+                    })
+                    .catch(function () { return null; });
+            });
     }
 
     function checkServerMode() {
-        if (!isLocalApiHost()) return Promise.resolve(false);
         var opts = { cache: "no-store" };
         if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
-            opts.signal = AbortSignal.timeout(2500);
+            opts.signal = AbortSignal.timeout(3000);
         }
         return fetch("/api/cms-status", opts)
             .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (d) { return !!(d && d.ok); })
+            .then(function (d) { return !!(d && d.ok && (d.mode === "disk-sync" || d.mode === "cloud-blob")); })
             .catch(function () { return false; });
     }
 
@@ -192,10 +194,6 @@
         var payload = deepClone(content);
         payload.updatedAt = new Date().toISOString();
         writeLocalContent(payload);
-
-        if (!isLocalApiHost()) {
-            return Promise.resolve({ ok: true, savedToDisk: false, content: payload });
-        }
 
         var opts = {
             method: "POST",

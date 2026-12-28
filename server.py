@@ -173,6 +173,19 @@ class TigerCmsHandler(SimpleHTTPRequestHandler):
             })
             return
 
+        if clean_path == "/api/site-content":
+            site_path = os.path.join(ROOT_DIR, "assets", "data", "site-content.json")
+            try:
+                with open(site_path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                if "scope=admin" not in query:
+                    data.pop("inquiries", None)
+                    data.pop("orders", None)
+                self._send_json(200, data)
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+
         # Legacy /light_version or /dark_version bookmark redirects
         for legacy in ("/light_version", "/dark_version"):
             if clean_path == legacy or clean_path.startswith(legacy + "/"):

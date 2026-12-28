@@ -589,13 +589,8 @@
         };
     }
 
-    /* Try live Gemini AI (/api/chat) when running on local server.py, else use realistic local engine */
+    /* Try live Gemini AI (/api/chat) on Vercel or local server.py, else use realistic local engine */
     function fetchSmartReply(userText, sess) {
-        var h = window.location.hostname || "";
-        if (h !== "127.0.0.1" && h !== "localhost") {
-            return Promise.resolve(generateLocalReply(userText, sess));
-        }
-
         var lead = sess.lead;
         // Compute entity preview WITHOUT mutating sess.lead yet, so local fallback sees fresh captures cleanly
         var preEnt = extractEntities(userText, lead);
