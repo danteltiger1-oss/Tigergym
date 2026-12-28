@@ -1,0 +1,16 @@
+# Python & Local Server Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.tmp
+
+# Private API Keys & Secrets (NEVER commit)
+.tiger-secrets.json
+.env
+.env.*
+
+# OS / Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
