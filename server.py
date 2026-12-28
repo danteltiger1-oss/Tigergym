@@ -1,8 +1,8 @@
 """
 Tiger Gym Equipment Supplier — Local Static + Clean URL + CMS Persistence Server
-Serves main_files/ on http://127.0.0.1:8765 with extensionless URLs (/light_version/product,
-/light_version/admin, etc.) and persists Admin CMS edits & uploaded images into both
-light_version/ and dark_version/.
+Serves this single unified website on http://127.0.0.1:8765 with clean extensionless
+URLs (/product, /contact, /privacy-policy, /admin, etc.) and persists Admin CMS edits
+and uploaded images directly to disk.
 """
 import base64
 import datetime
@@ -17,7 +17,6 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
-VERSIONS = ("light_version", "dark_version")
 SECRETS_PATH = os.path.join(ROOT_DIR, ".tiger-secrets.json")
 MAX_JSON_BYTES = 8 * 1024 * 1024
 MAX_IMG_BYTES = 6 * 1024 * 1024
@@ -42,7 +41,7 @@ def call_gemini_chat(user_msg: str, prev_id: str | None, lead: dict) -> tuple[st
     if not api_key:
         raise RuntimeError("No Gemini API key configured")
 
-    site_path = os.path.join(ROOT_DIR, "light_version", "assets", "data", "site-content.json")
+    site_path = os.path.join(ROOT_DIR, "assets", "data", "site-content.json")
     site = {}
     if os.path.isfile(site_path):
         with open(site_path, "r", encoding="utf-8") as f:
@@ -100,7 +99,6 @@ def call_gemini_chat(user_msg: str, prev_id: str | None, lead: dict) -> tuple[st
     with urllib.request.urlopen(req, timeout=12) as resp:
         res_data = json.loads(resp.read().decode("utf-8"))
 
-    # Extract trailing model_output text per Gemini Interactions v1 schema
     reply_parts = []
     for step in res_data.get("steps", []):
         if step.get("type") == "model_output":
@@ -115,6 +113,7 @@ def call_gemini_chat(user_msg: str, prev_id: str | None, lead: dict) -> tuple[st
         raise RuntimeError("Empty reply from Gemini API")
     return reply_text, res_data.get("id")
 
+
 ALLOWED_MIME_EXT = {
     "image/jpeg": ".jpg",
     "image/jpg": ".jpg",
@@ -123,7 +122,6 @@ ALLOWED_MIME_EXT = {
     "image/svg+xml": ".svg",
     "image/gif": ".gif",
 }
-
 
 WRITE_LOCK = threading.Lock()
 
@@ -172,43 +170,39 @@ class TigerCmsHandler(SimpleHTTPRequestHandler):
                 "mode": "disk-sync",
                 "cleanUrls": True,
                 "geminiConfigured": bool(load_gemini_api_key()),
-                "versions": list(VERSIONS),
             })
             return
 
-        # Root shortcuts
-        if clean_path in ("/", ""):
-            self._redirect("/light_version/" + query)
-            return
-        if clean_path in ("/admin", "/admin/"):
-            self._redirect("/light_version/admin" + query)
-            return
+        # Legacy /light_version or /dark_version bookmark redirects
+        for legacy in ("/light_version", "/dark_version"):
+            if clean_path == legacy or clean_path.startswith(legacy + "/"):
+                rest = clean_path[len(legacy):] or "/"
+                self._redirect(rest + query)
+                return
 
         # Redirect explicit *.html URLs to clean extensionless URLs
-        if clean_path.endswith("/index.html"):
-            target = clean_path[:-len("index.html")]
+        if clean_path == "/index.html" or clean_path.endswith("/index.html"):
+            target = clean_path[:-len("index.html")] or "/"
             self._redirect(target + query)
             return
         if clean_path.endswith(".html"):
-            target = clean_path[:-5]
-            self._redirect(target + query)
+            self._redirect(clean_path[:-5] + query)
             return
 
-        # Handle /light_version/admin/ or /dark_version/admin/ cleanly without trailing slash
-        if clean_path in ("/light_version/admin/", "/dark_version/admin/"):
-            self._redirect(clean_path.rstrip("/") + query)
+        if clean_path == "/admin/":
+            self._redirect("/admin" + query)
             return
 
         # Serve <path>.html seamlessly when clean URL has no extension
         stripped = clean_path.rstrip("/")
-        fs_candidate = os.path.normpath(os.path.join(ROOT_DIR, stripped.lstrip("/")))
-        if fs_candidate.startswith(ROOT_DIR):
-            html_candidate = fs_candidate + ".html"
-            # Prefer exact .html page (e.g. /light_version/admin -> /light_version/admin.html)
-            if os.path.isfile(html_candidate):
-                self.path = stripped + ".html" + query
-                super().do_GET()
-                return
+        if stripped:
+            fs_candidate = os.path.normpath(os.path.join(ROOT_DIR, stripped.lstrip("/")))
+            if fs_candidate.startswith(ROOT_DIR):
+                html_candidate = fs_candidate + ".html"
+                if os.path.isfile(html_candidate):
+                    self.path = stripped + ".html" + query
+                    super().do_GET()
+                    return
 
         super().do_GET()
 
@@ -228,9 +222,8 @@ class TigerCmsHandler(SimpleHTTPRequestHandler):
                 saved_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
                 parsed["updatedAt"] = saved_at
                 formatted = (json.dumps(parsed, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-                for ver in VERSIONS:
-                    dest = os.path.join(ROOT_DIR, ver, "assets", "data", "site-content.json")
-                    write_atomic(dest, formatted)
+                dest = os.path.join(ROOT_DIR, "assets", "data", "site-content.json")
+                write_atomic(dest, formatted)
                 self._send_json(200, {"ok": True, "savedAt": saved_at})
             except Exception as exc:
                 self._send_json(400, {"ok": False, "error": str(exc)})
@@ -261,11 +254,8 @@ class TigerCmsHandler(SimpleHTTPRequestHandler):
                 ext = ALLOWED_MIME_EXT[mime]
                 final_name = f"{safe_stem[:40]}-{stamp}{ext}"
                 rel_path = f"assets/images/uploads/{final_name}"
-
-                for ver in VERSIONS:
-                    dest = os.path.join(ROOT_DIR, ver, "assets", "images", "uploads", final_name)
-                    write_atomic(dest, img_bytes)
-
+                dest = os.path.join(ROOT_DIR, "assets", "images", "uploads", final_name)
+                write_atomic(dest, img_bytes)
                 self._send_json(200, {"ok": True, "path": rel_path})
             except Exception as exc:
                 self._send_json(400, {"ok": False, "error": str(exc)})
@@ -315,8 +305,8 @@ class TigerCmsHandler(SimpleHTTPRequestHandler):
 def main():
     port = int(os.environ.get("PORT", "8765"))
     server = ThreadingHTTPServer(("127.0.0.1", port), TigerCmsHandler)
-    print(f"Tiger Gym CMS Server listening on http://127.0.0.1:{port}/light_version/")
-    print(f"Admin Dashboard: http://127.0.0.1:{port}/light_version/admin")
+    print(f"Tiger Gym CMS Server listening on http://127.0.0.1:{port}/")
+    print(f"Admin Dashboard: http://127.0.0.1:{port}/admin")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

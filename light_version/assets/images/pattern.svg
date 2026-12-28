@@ -1,5 +1,0 @@
-<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="80" height="80" fill="none"/>
-  <path d="M0 80L80 0M-20 20L20 -20M60 100L100 60" stroke="#EA580C" stroke-opacity="0.08" stroke-width="1.5"/>
-  <circle cx="40" cy="40" r="1.5" fill="#EA580C" fill-opacity="0.16"/>
-</svg>

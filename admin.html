@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <script>(function(){try{var t=localStorage.getItem("tiger-theme")||"light";document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t;}catch(e){}})();</script>
+  <title>Admin Dashboard | Tiger Gym Equipment Supplier</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap">
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261228a">
+</head>
+<body>
+
+  <!-- Admin Sign-In Gate -->
+  <section class="admin-login-screen" id="adminLoginScreen" aria-label="Admin Sign In">
+    <div class="admin-login-card">
+      <div class="admin-login-head">
+        <img class="brand-logo-img" src="assets/images/logo.svg" alt="Tiger Gym Equipment Supplier Logo">
+        <button type="button" class="theme-pill-btn" aria-label="Switch to dark mode" aria-pressed="false">
+          <i class="fa-solid fa-moon ic-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun ic-sun" aria-hidden="true"></i>
+          <span class="lbl-dark">Dark</span>
+          <span class="lbl-light">Light</span>
+        </button>
+      </div>
+      <h1>Admin Console</h1>
+      <p class="login-sub">Manage equipment inventory, customer quote inquiries, and commercial gym installations.</p>
+
+      <div class="demo-hint">
+        <strong>Local Admin Demo:</strong> Email <code>danteltiger1@gmail.com</code> &middot; Password <code>tiger2026</code>
+      </div>
+
+      <div class="login-error" id="loginError" hidden role="alert">
+        Invalid credentials. Use danteltiger1@gmail.com and tiger2026.
+      </div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="loginEmail">Admin Email</label>
+          <input type="email" id="loginEmail" name="email" autocomplete="email" value="danteltiger1@gmail.com" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" value="tiger2026" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign In to Dashboard
+        </button>
+      </form>
+
+      <a href="./" class="login-back-link">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Tiger Gym Storefront
+      </a>
+    </div>
+  </section>
+
+  <!-- Authenticated Admin Shell -->
+  <div class="admin-shell" id="adminShell" hidden>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Navigation">
+      <div class="sidebar-brand">
+        <a href="./">
+          <img class="brand-logo-img" src="assets/images/logo.svg" alt="Tiger Gym Equipment Supplier Logo">
+        </a>
+        <span class="admin-pill">Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <button type="button" class="nav-btn active" data-nav="overview" aria-current="page">
+              <span class="nav-btn-left"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Overview</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="editor">
+              <span class="nav-btn-left"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Website Editor</span>
+              <span class="nav-badge">CMS</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="catalog">
+              <span class="nav-btn-left"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Equipment Catalog</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="inquiries">
+              <span class="nav-btn-left"><i class="fa-solid fa-inbox" aria-hidden="true"></i> Quote Inquiries</span>
+              <span class="nav-badge" id="navInquiryBadge">1</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="orders">
+              <span class="nav-btn-left"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> Installations</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-nav="settings">
+              <span class="nav-btn-left"><i class="fa-solid fa-gear" aria-hidden="true"></i> Store Settings</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="product" class="sidebar-link">
+          <i class="fa-solid fa-store" aria-hidden="true"></i> Live Equipment Catalog
+        </a>
+        <a href="./" class="sidebar-link">
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Website
+        </a>
+        <button type="button" class="sidebar-link" id="signOutBtn">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main-wrap">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <div class="topbar-title">
+            <h1 id="topbarHeading">Dashboard Overview</h1>
+            <p id="topbarSub">Live snapshot of inventory, quotes, and commercial installations</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="theme-pill-btn" aria-label="Switch to dark mode" aria-pressed="false">
+            <i class="fa-solid fa-moon ic-moon" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun ic-sun" aria-hidden="true"></i>
+            <span class="lbl-dark">Dark</span>
+            <span class="lbl-light">Light</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="topAddEquipmentBtn">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Equipment
+          </button>
+        </div>
+      </header>
+
+      <main class="admin-content">
+
+        <!-- VIEW 1: OVERVIEW -->
+        <section class="view-section" data-view="overview" aria-label="Overview Metrics">
+          <div class="cms-banner-card">
+            <div class="cms-banner-copy">
+              <h2>Whole Website Editor Ready</h2>
+              <p>Edit headlines, photos, stats, colors, contact details, or click directly on any text/image across all 22 pages.</p>
+            </div>
+            <div class="cms-banner-actions">
+              <button type="button" class="btn btn-outline" id="overviewOpenCmsBtn">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i> Open Website Editor
+              </button>
+              <a href="./?tiger_edit=1" class="btn btn-primary">
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Visual Click-to-Edit
+              </a>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Equipment Models</span>
+                <span class="kpi-icon"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span>
+              </div>
+              <div class="kpi-value" id="kpiModels">9</div>
+              <div class="kpi-meta" id="kpiUnits">0 units ready</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Showroom Stock Value</span>
+                <span class="kpi-icon"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span>
+              </div>
+              <div class="kpi-value" id="kpiValue">KSh 0</div>
+              <div class="kpi-meta">Live inventory valuation</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Quote Inquiries</span>
+                <span class="kpi-icon"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i></span>
+              </div>
+              <div class="kpi-value" id="kpiInquiries">4</div>
+              <div class="kpi-meta" id="kpiNewInquiries">1 awaiting response</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Installations Pipeline</span>
+                <span class="kpi-icon"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i></span>
+              </div>
+              <div class="kpi-value" id="kpiPipeline">KSh 0</div>
+              <div class="kpi-meta" id="kpiOrdersCount">4 active fit-outs</div>
+            </div>
+          </div>
+
+          <div class="panel-grid">
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>Recent Quote Requests</h2>
+                <button type="button" class="btn btn-outline btn-sm nav-btn-shortcut" id="jumpInquiriesBtn">Manage All</button>
+              </div>
+              <ul class="mini-list" id="overviewRecentInquiries"></ul>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>Stock by Category</h2>
+              </div>
+              <div class="panel-body">
+                <div class="cat-bars" id="overviewCategoryBars"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 1B: FULL WEBSITE CMS EDITOR (SIMPLE 5-TAB WORKSPACE) -->
+        <section class="view-section" data-view="editor" hidden aria-label="Whole Website CMS Editor">
+          <div class="cms-banner-card">
+            <div class="cms-banner-copy">
+              <h2>Easy Website Editor</h2>
+              <p>Use <strong>Quick Edit</strong> for instant brand &amp; CTA changes, or click <strong>Live Visual Editor</strong> to click any word or photo directly on your site.</p>
+            </div>
+            <div class="cms-banner-actions">
+              <span class="cms-sync-pill" id="cmsSyncStatus">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Local File Sync Active
+              </span>
+              <button type="button" class="btn btn-primary" id="cmsTopSaveBtn">
+                <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Save &amp; Publish Website
+              </button>
+            </div>
+          </div>
+
+          <!-- Clean 5-Tab CMS Navigation -->
+          <div class="cms-subtabs" id="cmsSubtabs" role="tablist" aria-label="Website Editor Categories">
+            <button type="button" class="cms-tab-btn active" role="tab" aria-selected="true" data-cms-tab="quick">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i> Quick Edit &amp; CTA
+            </button>
+            <button type="button" class="cms-tab-btn" role="tab" aria-selected="false" data-cms-tab="live">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Live Click-to-Edit
+            </button>
+            <button type="button" class="cms-tab-btn" role="tab" aria-selected="false" data-cms-tab="sections">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i> All Sections
+            </button>
+            <button type="button" class="cms-tab-btn" role="tab" aria-selected="false" data-cms-tab="seo">
+              <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i> SEO &amp; Privacy Policy
+            </button>
+            <button type="button" class="cms-tab-btn" role="tab" aria-selected="false" data-cms-tab="chatbot">
+              <i class="fa-solid fa-robot" aria-hidden="true"></i> AI Chatbot
+            </button>
+          </div>
+
+          <!-- TAB 1: QUICK EDIT & CTA BUTTONS (Most Common 10-Second Edits) -->
+          <div class="cms-tab-panel" data-cms-panel="quick">
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>1. Brand Identity, Theme Color &amp; Contact (All 46 Pages)</h2>
+              </div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="cmsBrandName">Business Name</label>
+                    <input type="text" id="cmsBrandName">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsAccentHex">Brand Accent Color</label>
+                    <div class="cms-color-row">
+                      <input type="color" id="cmsAccentPicker" value="#059669" aria-label="Brand accent color picker">
+                      <input type="text" id="cmsAccentHex" value="#059669" style="width:110px;" aria-label="Brand accent hex color">
+                      <button type="button" class="cms-swatch" data-accent="#EA580C" style="background:#EA580C" title="Tiger Orange"></button>
+                      <button type="button" class="cms-swatch" data-accent="#059669" style="background:#059669" title="Athletic Emerald"></button>
+                      <button type="button" class="cms-swatch" data-accent="#DC2626" style="background:#DC2626" title="Power Crimson"></button>
+                      <button type="button" class="cms-swatch" data-accent="#2563EB" style="background:#2563EB" title="Cobalt Blue"></button>
+                      <button type="button" class="cms-swatch" data-accent="#D97706" style="background:#D97706" title="Championship Gold"></button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsPhone">Phone / WhatsApp Number</label>
+                    <input type="tel" id="cmsPhone">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsEmail">Sales Email</label>
+                    <input type="email" id="cmsEmail">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsAddress">Showroom Address</label>
+                    <input type="text" id="cmsAddress">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsHours">Showroom Hours</label>
+                    <input type="text" id="cmsHours">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsCtaText">Navbar CTA Button Label</label>
+                    <input type="text" id="cmsCtaText">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsFooterCtaText">Footer CTA Button Label</label>
+                    <input type="text" id="cmsFooterCtaText">
+                  </div>
+                  <div class="form-group">
+                    <label>Custom Light Logo (Optional)</label>
+                    <div id="cmsLogoLightSlot"></div>
+                  </div>
+                  <div class="form-group">
+                    <label>Custom Dark Logo (Optional)</label>
+                    <div id="cmsLogoDarkSlot"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>2. High-Conversion CTA Banner &amp; Buttons (Above Footer)</h2>
+              </div>
+              <div class="panel-body">
+                <label class="cms-switch-row">
+                  <div>
+                    <strong>Show Conversion CTA Banner Across Website</strong>
+                    <small>Displays a bold quote &amp; WhatsApp action banner right above the footer on every page.</small>
+                  </div>
+                  <input type="checkbox" id="cmsCtaEnabled" checked>
+                </label>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="cmsCtaEyebrow">Small Badge Text</label>
+                    <input type="text" id="cmsCtaEyebrow">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsCtaHeadline">Main CTA Headline</label>
+                    <input type="text" id="cmsCtaHeadline">
+                  </div>
+                  <div class="form-group full">
+                    <label for="cmsCtaSubtext">Supporting Description</label>
+                    <textarea id="cmsCtaSubtext" rows="2"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsCtaPrimaryText">Primary Button Text</label>
+                    <input type="text" id="cmsCtaPrimaryText">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsCtaPrimaryAction">Primary Button Action</label>
+                    <select id="cmsCtaPrimaryAction">
+                      <option value="#quote-modal">Open Request Quote Modal</option>
+                      <option value="product">Go to Equipment Catalog (/product)</option>
+                      <option value="contact">Go to Contact Page (/contact)</option>
+                      <option value="cart">Go to Quote Cart (/cart)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsCtaSecondaryText">Secondary Button Text</label>
+                    <input type="text" id="cmsCtaSecondaryText">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsCtaSecondaryAction">Secondary Button Action</label>
+                    <select id="cmsCtaSecondaryAction">
+                      <option value="whatsapp">Open WhatsApp Chat (+254...)</option>
+                      <option value="contact">Go to Contact Page (/contact)</option>
+                      <option value="product">Go to Equipment Catalog (/product)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: EMBEDDED LIVE CLICK-TO-EDIT VISUAL PAGE EDITOR -->
+          <div class="cms-tab-panel" data-cms-panel="live" hidden>
+            <div class="cms-live-frame-wrap">
+              <div class="cms-live-frame-bar">
+                <div class="toolbar">
+                  <strong style="font-size:14px;">Editing Page:</strong>
+                  <select class="filter-select" id="vePagePicker" aria-label="Select website page to visually edit"></select>
+                  <button type="button" class="btn btn-outline btn-sm" id="veReloadFrameBtn">
+                    <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Refresh Frame
+                  </button>
+                </div>
+                <a href="./?tiger_edit=1" class="btn btn-primary btn-sm" id="launchVeLink" target="_blank" rel="noopener">
+                  <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Open Fullscreen Editor
+                </a>
+              </div>
+              <iframe class="cms-live-frame" id="cmsLiveFrame" title="Live Click-to-Edit Website Preview" src="about:blank"></iframe>
+            </div>
+          </div>
+
+          <!-- TAB 3: ALL HOMEPAGE SECTIONS & BACKUP -->
+          <div class="cms-tab-panel" data-cms-panel="sections" hidden>
+            <div class="cms-accordion-head">
+              <h2>Homepage Sections, Footer &amp; Backup</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="cmsToggleAllBtn" aria-expanded="false">
+                Expand All Sections
+              </button>
+            </div>
+
+            <div class="cms-accordion" id="cmsAccordion">
+              <!-- 1. Hero Slider -->
+              <details open>
+                <summary>
+                  Homepage Hero Slider &amp; Background
+                  <span class="cms-summary-tag">3 Slides + Showroom Banner</span>
+                </summary>
+                <div class="cms-details-body">
+                  <div class="form-group">
+                    <label>Hero Section Background Image</label>
+                    <div id="cmsHeroBgSlot"></div>
+                  </div>
+                  <div class="cms-repeat-grid" id="cmsHeroSlidesEditor"></div>
+                </div>
+              </details>
+
+              <!-- 2. Services & About Story -->
+              <details>
+                <summary>
+                  Services Cards &amp; About Section
+                  <span class="cms-summary-tag">3 Services + Company Story</span>
+                </summary>
+                <div class="cms-details-body">
+                  <div class="cms-subhead">Services Section Header &amp; 3 Cards</div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="cmsSrvEyebrow">Services Eyebrow</label>
+                      <input type="text" id="cmsSrvEyebrow">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsSrvTitle">Services Heading</label>
+                      <input type="text" id="cmsSrvTitle">
+                    </div>
+                  </div>
+                  <div class="cms-repeat-grid" id="cmsServicesEditor"></div>
+
+                  <div class="cms-subhead">About Us Section</div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="cmsAboutEyebrow">About Eyebrow</label>
+                      <input type="text" id="cmsAboutEyebrow">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsAboutTitle">About Heading</label>
+                      <input type="text" id="cmsAboutTitle">
+                    </div>
+                    <div class="form-group full">
+                      <label for="cmsAboutBody">About Story Paragraph</label>
+                      <textarea id="cmsAboutBody" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsFounderName">Director / Signature Name</label>
+                      <input type="text" id="cmsFounderName">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsFounderRole">Director Title</label>
+                      <input type="text" id="cmsFounderRole">
+                    </div>
+                    <div class="form-group">
+                      <label>About Photo 1 (Top)</label>
+                      <div id="cmsAboutImg1Slot"></div>
+                    </div>
+                    <div class="form-group">
+                      <label>About Photo 2 (Bottom)</label>
+                      <div id="cmsAboutImg2Slot"></div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 3. Key Statistics Counters -->
+              <details>
+                <summary>
+                  Key Statistics Counters
+                  <span class="cms-summary-tag">4 Homepage Numbers</span>
+                </summary>
+                <div class="cms-details-body">
+                  <div class="cms-repeat-grid" id="cmsCountersEditor"></div>
+                </div>
+              </details>
+
+              <!-- 4. Featured Equipment Categories -->
+              <details>
+                <summary>
+                  Featured Equipment Categories
+                  <span class="cms-summary-tag">5 Showcase Cards</span>
+                </summary>
+                <div class="cms-details-body">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="cmsCatEyebrow">Section Eyebrow</label>
+                      <input type="text" id="cmsCatEyebrow">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsCatTitle">Section Heading</label>
+                      <input type="text" id="cmsCatTitle">
+                    </div>
+                  </div>
+                  <div class="cms-repeat-grid" id="cmsCategoriesEditor"></div>
+                </div>
+              </details>
+
+              <!-- 5. Team Specialists -->
+              <details>
+                <summary>
+                  Installation &amp; Sales Team
+                  <span class="cms-summary-tag">4 Team Members</span>
+                </summary>
+                <div class="cms-details-body">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="cmsTeamEyebrow">Section Eyebrow</label>
+                      <input type="text" id="cmsTeamEyebrow">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsTeamTitle">Section Heading</label>
+                      <input type="text" id="cmsTeamTitle">
+                    </div>
+                  </div>
+                  <div class="cms-repeat-grid" id="cmsTeamEditor"></div>
+                </div>
+              </details>
+
+              <!-- 6. FAQs, Promo Banner & Testimonials -->
+              <details>
+                <summary>
+                  FAQs, Showroom Promo Banner &amp; Client Reviews
+                  <span class="cms-summary-tag">4 FAQs + Promo + 4 Reviews</span>
+                </summary>
+                <div class="cms-details-body">
+                  <div class="cms-subhead">Why Partner With Tiger Gym (FAQs &amp; Video)</div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="cmsFeatEyebrow">Section Eyebrow</label>
+                      <input type="text" id="cmsFeatEyebrow">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsFeatTitle">Section Heading</label>
+                      <input type="text" id="cmsFeatTitle">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsFeatVideoUrl">Showroom Tour Video URL (YouTube)</label>
+                      <input type="url" id="cmsFeatVideoUrl">
+                    </div>
+                    <div class="form-group">
+                      <label>Showroom Video Cover Photo</label>
+                      <div id="cmsFeatVideoThumbSlot"></div>
+                    </div>
+                  </div>
+                  <div class="cms-repeat-grid" id="cmsFaqsEditor"></div>
+
+                  <div class="cms-subhead">Full-Width Showroom Promo Banner</div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="cmsPromoWatermark">Background Watermark Text</label>
+                      <input type="text" id="cmsPromoWatermark">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsPromoCta">Button Text</label>
+                      <input type="text" id="cmsPromoCta">
+                    </div>
+                    <div class="form-group full">
+                      <label for="cmsPromoTitle">Promo Headline</label>
+                      <input type="text" id="cmsPromoTitle">
+                    </div>
+                  </div>
+
+                  <div class="cms-subhead">Client Testimonials</div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="cmsRevEyebrow">Section Eyebrow</label>
+                      <input type="text" id="cmsRevEyebrow">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsRevTitle">Section Heading</label>
+                      <input type="text" id="cmsRevTitle">
+                    </div>
+                    <div class="form-group full">
+                      <label>Testimonials Side Photo</label>
+                      <div id="cmsRevSideImgSlot"></div>
+                    </div>
+                  </div>
+                  <div class="cms-repeat-grid" id="cmsReviewsEditor"></div>
+                </div>
+              </details>
+
+              <!-- 7. Buying Guides -->
+              <details>
+                <summary>
+                  Equipment Buying Guides (Blog Cards)
+                  <span class="cms-summary-tag">3 Featured Articles</span>
+                </summary>
+                <div class="cms-details-body">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="cmsBlogEyebrow">Section Eyebrow</label>
+                      <input type="text" id="cmsBlogEyebrow">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsBlogTitle">Section Heading</label>
+                      <input type="text" id="cmsBlogTitle">
+                    </div>
+                  </div>
+                  <div class="cms-repeat-grid" id="cmsPostsEditor"></div>
+                </div>
+              </details>
+
+              <!-- 8. Footer Copy & Social Links -->
+              <details>
+                <summary>
+                  Footer Description, Copyright &amp; Social URLs
+                  <span class="cms-summary-tag">Global Footer</span>
+                </summary>
+                <div class="cms-details-body">
+                  <div class="form-grid">
+                    <div class="form-group full">
+                      <label for="cmsFooterAbout">Footer About Description</label>
+                      <textarea id="cmsFooterAbout" rows="2"></textarea>
+                    </div>
+                    <div class="form-group full">
+                      <label for="cmsFooterCopyright">Footer Copyright Line</label>
+                      <input type="text" id="cmsFooterCopyright">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsSocFb">Facebook URL</label>
+                      <input type="text" id="cmsSocFb" placeholder="https://facebook.com/...">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsSocTw">Twitter / X URL</label>
+                      <input type="text" id="cmsSocTw" placeholder="https://x.com/...">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsSocIg">Instagram URL</label>
+                      <input type="text" id="cmsSocIg" placeholder="https://instagram.com/...">
+                    </div>
+                    <div class="form-group">
+                      <label for="cmsSocPin">Pinterest / TikTok URL</label>
+                      <input type="text" id="cmsSocPin" placeholder="https://...">
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 9. Visual Page Edits & JSON Backup / Deploy -->
+              <details>
+                <summary>
+                  Visual Page Edits, JSON Backup &amp; Reset
+                  <span class="cms-summary-tag">Export / Import</span>
+                </summary>
+                <div class="cms-details-body">
+                  <div class="cms-subhead">Direct Visual Inline Edits Across Pages</div>
+                  <ul class="mini-list" id="cmsPageEditsList" style="border:1px solid var(--ad-border);border-radius:10px;margin-bottom:18px;"></ul>
+                  <div class="toolbar">
+                    <button type="button" class="btn btn-outline btn-sm" id="cmsExportJsonBtn">
+                      <i class="fa-solid fa-download" aria-hidden="true"></i> Download site-content.json
+                    </button>
+                    <label class="btn btn-outline btn-sm" style="margin:0;">
+                      <i class="fa-solid fa-upload" aria-hidden="true"></i> Import JSON Backup
+                      <input type="file" id="cmsImportJsonInput" accept="application/json" style="display:none;">
+                    </label>
+                    <button type="button" class="btn btn-danger-soft btn-sm" id="cmsResetSiteBtn">
+                      <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Website Defaults
+                    </button>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- TAB 4: SEO MANAGER & PRIVACY POLICY -->
+          <div class="cms-tab-panel" data-cms-panel="seo" hidden>
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>Search Engine Optimization (SEO &amp; Google Rich Schema)</h2>
+                <span class="badge badge-green">JSON-LD + Sitemap Active</span>
+              </div>
+              <div class="panel-body">
+                <div class="seo-google-preview">
+                  <div class="seo-google-label">Live Google Search Preview</div>
+                  <div class="seo-google-url" id="seoPrevUrl">https://tigergymequipment.co.ke</div>
+                  <div class="seo-google-title" id="seoPrevTitle">Tiger Gym Equipment Supplier | Commercial &amp; Home Fitness Equipment Kenya</div>
+                  <div class="seo-google-desc" id="seoPrevDesc">Kenya's trusted supplier of commercial gym equipment...</div>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label for="cmsSeoTitle">Homepage Meta Title <small id="seoTitleCount" style="color:var(--ad-muted);font-weight:600;"></small></label>
+                    <input type="text" id="cmsSeoTitle" maxlength="90">
+                  </div>
+                  <div class="form-group full">
+                    <label for="cmsSeoDesc">Meta Description <small id="seoDescCount" style="color:var(--ad-muted);font-weight:600;"></small></label>
+                    <textarea id="cmsSeoDesc" rows="2" maxlength="220"></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label for="cmsSeoKeywords">Target Keywords (comma-separated)</label>
+                    <input type="text" id="cmsSeoKeywords">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsSeoCanonical">Live Domain / Canonical URL</label>
+                    <input type="url" id="cmsSeoCanonical" placeholder="https://tigergymequipment.co.ke">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsSeoGaId">Google Analytics 4 ID (Optional)</label>
+                    <input type="text" id="cmsSeoGaId" placeholder="G-XXXXXXXXXX">
+                  </div>
+                  <div class="form-group full">
+                    <label>Social Share Image (WhatsApp / Facebook / X Preview)</label>
+                    <div id="cmsSeoOgSlot"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>Privacy Policy Page (/privacy-policy)</h2>
+                <a href="privacy-policy" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Live Privacy Policy
+                </a>
+              </div>
+              <div class="panel-body">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="cmsPrivHeadline">Page Headline</label>
+                    <input type="text" id="cmsPrivHeadline">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsPrivDate">Effective Date / Compliance Note</label>
+                    <input type="text" id="cmsPrivDate">
+                  </div>
+                  <div class="form-group full">
+                    <label for="cmsPrivBody">Privacy Policy Sections (separate sections with a blank line)</label>
+                    <textarea id="cmsPrivBody" rows="12"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: AI CHATBOT ASSISTANT MANAGER -->
+          <div class="cms-tab-panel" data-cms-panel="chatbot" hidden>
+            <div class="panel-card">
+              <div class="panel-head">
+                <h2>Tiger AI Equipment Assistant Settings</h2>
+                <button type="button" class="btn btn-outline btn-sm" id="cmsAddQaBtn">
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Custom Q&amp;A Rule
+                </button>
+              </div>
+              <div class="panel-body">
+                <label class="cms-switch-row">
+                  <div>
+                    <strong>Enable AI Assistant Chatbot on Website</strong>
+                    <small>Answers KSh price queries from your live catalog, suggests gym packages, captures callbacks, and hands off to WhatsApp.</small>
+                  </div>
+                  <input type="checkbox" id="cmsBotEnabled" checked>
+                </label>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="cmsBotName">Assistant Display Name</label>
+                    <input type="text" id="cmsBotName">
+                  </div>
+                  <div class="form-group">
+                    <label for="cmsBotSubtitle">Header Subtitle</label>
+                    <input type="text" id="cmsBotSubtitle">
+                  </div>
+                  <div class="form-group full">
+                    <label for="cmsBotWelcome">Welcome Greeting Message</label>
+                    <textarea id="cmsBotWelcome" rows="2"></textarea>
+                  </div>
+                </div>
+
+                <div class="cms-subhead">Live Gemini AI Engine (Optional Upgrade)</div>
+                <p style="font-size:13px;color:var(--ad-muted);margin:0 0 12px;">
+                  Out of the box, the realistic multi-turn sales concierge answers live KSh catalog prices and naturally collects customer <strong>Name, Phone/WhatsApp, and Email</strong> into your Quote Inquiries inbox. Add a Gemini API key below (stored privately on your local server, never exposed to visitors) to power free-form replies with <code>gemini-helium</code>.
+                </p>
+                <div class="form-grid" style="margin-bottom:18px;">
+                  <div class="form-group">
+                    <label for="cmsGeminiKey">Gemini API Key (Saved Privately on Server)</label>
+                    <input type="password" id="cmsGeminiKey" autocomplete="off" placeholder="AIza... (leave empty for built-in concierge)">
+                  </div>
+                  <div class="form-group" style="justify-content:flex-end;">
+                    <div class="toolbar">
+                      <button type="button" class="btn btn-outline btn-sm" id="cmsSaveGeminiKeyBtn">
+                        <i class="fa-solid fa-key" aria-hidden="true"></i> Save API Key
+                      </button>
+                      <span class="badge badge-blue" id="cmsGeminiStatusBadge">Built-In Concierge Active</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cms-subhead">Custom Q&amp;A Knowledge Rules (Train Your Bot)</div>
+                <div id="cmsBotQaList"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cms-save-bar">
+            <span style="font-size:13px;color:var(--ad-muted);" id="cmsSaveHint">All changes publish live to every storefront page immediately.</span>
+            <div class="toolbar">
+              <a href="./" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Preview Homepage
+              </a>
+              <button type="button" class="btn btn-primary" id="cmsBottomSaveBtn">
+                <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Save &amp; Publish Website
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: EQUIPMENT CATALOG -->
+        <section class="view-section" data-view="catalog" hidden aria-label="Equipment Catalog Management">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Commercial &amp; Home Equipment Inventory</h2>
+              <div class="toolbar">
+                <search class="search-box">
+                  <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                  <input type="search" id="catalogSearch" placeholder="Search model or SKU..." aria-label="Search equipment catalog">
+                </search>
+                <select class="filter-select" id="catalogCategoryFilter" aria-label="Filter by category">
+                  <option value="All">All Categories</option>
+                  <option value="Strength">Strength</option>
+                  <option value="Cardio">Cardio</option>
+                  <option value="Free Weights">Free Weights</option>
+                  <option value="Functional">Functional</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn">
+                  <i class="fa-solid fa-file-csv" aria-hidden="true"></i> Export CSV
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="catalogAddBtn">
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Equipment
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Equipment &amp; SKU</th>
+                    <th>Category</th>
+                    <th>Price (KSh)</th>
+                    <th>Availability</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="catalogTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: QUOTE INQUIRIES -->
+        <section class="view-section" data-view="inquiries" hidden aria-label="Quote Inquiries Inbox">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Customer Quote Inquiries</h2>
+              <div class="toolbar">
+                <select class="filter-select" id="inquiryStatusFilter" aria-label="Filter inquiries by status">
+                  <option value="All">All Statuses</option>
+                  <option value="New">New</option>
+                  <option value="Quoted">Quoted</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Won">Won</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Client &amp; Date</th>
+                    <th>Contact</th>
+                    <th>Inquiry Type</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inquiriesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: COMMERCIAL INSTALLATIONS & ORDERS -->
+        <section class="view-section" data-view="orders" hidden aria-label="Installations and Orders">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Commercial Fit-Outs &amp; Delivery Orders</h2>
+              <button type="button" class="btn btn-primary btn-sm" id="addOrderBtn">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> New Order
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Client &amp; City</th>
+                    <th>Equipment Package</th>
+                    <th>Value</th>
+                    <th>Stage</th>
+                    <th>Target Date</th>
+                    <th>Update Stage</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: STOREFRONT SETTINGS -->
+        <section class="view-section" data-view="settings" hidden aria-label="Store Settings">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Business Profile &amp; Contact Settings</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="resetDemoBtn">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Demo Data
+              </button>
+            </div>
+            <div class="panel-body">
+              <form id="settingsForm">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="setBrand">Business Name</label>
+                    <input type="text" id="setBrand" autocomplete="organization" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="setPhone">Sales Phone / WhatsApp</label>
+                    <input type="tel" id="setPhone" autocomplete="tel" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="setEmail">Business Email</label>
+                    <input type="email" id="setEmail" autocomplete="email" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="setHours">Showroom Hours</label>
+                    <input type="text" id="setHours" required>
+                  </div>
+                  <div class="form-group full">
+                    <label for="setAddress">Showroom Address</label>
+                    <input type="text" id="setAddress" autocomplete="street-address" required>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save Settings
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Native Dialog: Add / Edit Equipment -->
+  <dialog class="admin-dialog" id="productDialog" aria-labelledby="productDialogTitle">
+    <div class="dialog-head">
+      <h2 id="productDialogTitle">Add New Gym Equipment</h2>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close modal">&times;</button>
+    </div>
+    <form id="productForm">
+      <div class="dialog-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="prodName">Equipment Name</label>
+            <input type="text" id="prodName" placeholder="e.g. Tiger Commercial Leg Press" required>
+          </div>
+          <div class="form-group">
+            <label for="prodSku">SKU Code</label>
+            <input type="text" id="prodSku" required>
+          </div>
+          <div class="form-group">
+            <label for="prodCategory">Category</label>
+            <select id="prodCategory">
+              <option value="Strength">Strength</option>
+              <option value="Cardio">Cardio</option>
+              <option value="Free Weights">Free Weights</option>
+              <option value="Functional">Functional</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prodPrice">Price (KSh)</label>
+            <input type="number" id="prodPrice" min="0" step="500" placeholder="185000" required>
+          </div>
+          <div class="form-group">
+            <label for="prodStock">Units in Stock</label>
+            <input type="number" id="prodStock" min="0" required>
+          </div>
+          <div class="form-group full">
+            <label for="prodImage">Equipment Photo</label>
+            <div class="cms-img-picker">
+              <img class="cms-img-preview" id="prodImagePreview" src="assets/images/prod-power-rack.jpg" alt="Equipment preview">
+              <div class="cms-img-controls">
+                <div class="cms-img-controls-row">
+                  <select id="prodImage">
+                    <option value="assets/images/prod-power-rack.jpg">Power Rack &amp; Squat Cage</option>
+                    <option value="assets/images/prod-treadmill.jpg">Commercial Treadmill</option>
+                    <option value="assets/images/prod-dumbbells.jpg">Rubber Hex Dumbbell Rack</option>
+                    <option value="assets/images/prod-barbell-plates.jpg">Olympic Barbell &amp; Bumper Plates</option>
+                    <option value="assets/images/prod-cable-crossover.jpg">Dual Cable Crossover</option>
+                    <option value="assets/images/prod-weight-bench.jpg">Commercial Weight Bench</option>
+                    <option value="assets/images/prod-spin-bike.jpg">Magnetic Spin Bike</option>
+                    <option value="assets/images/prod-rowing-machine.jpg">Commercial Rowing Machine</option>
+                    <option value="assets/images/prod-kettlebells.jpg">Competition Kettlebells</option>
+                    <option value="assets/images/cat-strength.jpg">Plate-Loaded Strength Zone</option>
+                    <option value="assets/images/cat-flooring.jpg">Rubber Gym Flooring &amp; Turf</option>
+                  </select>
+                  <label class="cms-upload-lbl">
+                    <i class="fa-solid fa-upload" aria-hidden="true"></i> Upload
+                    <input type="file" id="prodImageUpload" accept="image/*">
+                  </label>
+                </div>
+                <input type="text" id="prodImageCustom" placeholder="Or custom photo path / uploaded URL">
+              </div>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="prodDesc">Specifications Summary</label>
+            <textarea id="prodDesc" rows="3" placeholder="Steel gauge, warranty, commercial load capacity..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Equipment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Dialog: New Commercial Order -->
+  <dialog class="admin-dialog" id="orderDialog" aria-labelledby="orderDialogTitle">
+    <div class="dialog-head">
+      <h2 id="orderDialogTitle">Create Installation Order</h2>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close modal">&times;</button>
+    </div>
+    <form id="orderForm">
+      <div class="dialog-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ordClient">Client / Facility Name</label>
+            <input type="text" id="ordClient" placeholder="e.g. Savannah Athletic Club" required>
+          </div>
+          <div class="form-group">
+            <label for="ordLocation">City / County</label>
+            <input type="text" id="ordLocation" placeholder="Nairobi" required>
+          </div>
+          <div class="form-group full">
+            <label for="ordPackage">Equipment Package</label>
+            <input type="text" id="ordPackage" placeholder="e.g. 4x Treadmills + 2x Power Racks + Flooring" required>
+          </div>
+          <div class="form-group">
+            <label for="ordAmount">Order Value (KSh)</label>
+            <input type="number" id="ordAmount" min="0" step="1000" placeholder="1250000" required>
+          </div>
+          <div class="form-group">
+            <label for="ordEta">Target Delivery Date</label>
+            <input type="date" id="ordEta" required>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Dialog: View Inquiry Details -->
+  <dialog class="admin-dialog" id="inquiryDialog" aria-labelledby="inqDlgName">
+    <div class="dialog-head">
+      <div>
+        <h2 id="inqDlgName">Client Name</h2>
+        <small id="inqDlgMeta" style="color:var(--ad-muted);"></small>
+      </div>
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close modal">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <p id="inqDlgMessage" style="margin:0;white-space:pre-wrap;line-height:1.65;"></p>
+    </div>
+    <div class="dialog-foot">
+      <a href="#" class="btn btn-outline" id="inqDlgCall">Call Client</a>
+      <a href="#" class="btn btn-primary" id="inqDlgEmail">Reply via Email</a>
+    </div>
+  </dialog>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/tiger-cms.js?v=20261228a"></script>
+  <script src="assets/js/admin.js?v=20261228a"></script>
+  <script>
+    document.getElementById("jumpInquiriesBtn").addEventListener("click", function () {
+      var btn = document.querySelector('.nav-btn[data-nav="inquiries"]');
+      if (btn) btn.click();
+    });
+    document.getElementById("overviewOpenCmsBtn").addEventListener("click", function () {
+      var btn = document.querySelector('.nav-btn[data-nav="editor"]');
+      if (btn) btn.click();
+    });
+  </script>
+</body>
+</html>
