@@ -1,0 +1,13 @@
+server.py
+start-tiger-cms.bat
+__pycache__
+.tiger-secrets.json
+.git
+.gitignore
+.htaccess
+_redirects
+.nojekyll
+*.tmp
+*.log
+README.md
+contact.php
