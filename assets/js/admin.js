@@ -566,9 +566,10 @@
         // Sync status badge
         var syncPill = document.getElementById("cmsSyncStatus");
         if (syncPill) {
+            var isCloud = window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost";
             syncPill.classList.toggle("browser-only", !state.diskSyncAvailable);
             syncPill.innerHTML = state.diskSyncAvailable
-                ? '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Local File Sync Active'
+                ? ('<i class="fa-solid fa-circle-check" aria-hidden="true"></i> ' + (isCloud ? "Cloud Sync Active (Vercel Blob)" : "Local File Sync Active"))
                 : '<i class="fa-solid fa-hard-drive" aria-hidden="true"></i> Browser Storage Mode (Export JSON to Deploy)';
         }
 

@@ -161,7 +161,7 @@
     function fetchDiskContent() {
         var opts = { cache: "no-store" };
         if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
-            opts.signal = AbortSignal.timeout(4500);
+            opts.signal = AbortSignal.timeout(10000);
         }
         var apiUrl = isAdminPage() ? "/api/site-content?scope=admin" : "/api/site-content";
         return fetch(apiUrl, opts)

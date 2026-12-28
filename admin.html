@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap">
   <link rel="stylesheet" href="assets/css/fontawesome.min.css">
-  <link rel="stylesheet" href="assets/css/admin.css?v=20261228d">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261228e">
 </head>
 <body>
 
@@ -30,22 +30,18 @@
       <h1>Admin Console</h1>
       <p class="login-sub">Manage equipment inventory, customer quote inquiries, and commercial gym installations.</p>
 
-      <div class="demo-hint">
-        <strong>Local Admin Demo:</strong> Email <code>danteltiger1@gmail.com</code> &middot; Password <code>tiger2026</code>
-      </div>
-
       <div class="login-error" id="loginError" hidden role="alert">
-        Invalid credentials. Use danteltiger1@gmail.com and tiger2026.
+        Invalid email or password. Please try again.
       </div>
 
       <form id="adminLoginForm">
         <div class="form-group">
           <label for="loginEmail">Admin Email</label>
-          <input type="email" id="loginEmail" name="email" autocomplete="email" value="danteltiger1@gmail.com" required>
+          <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="Enter your admin email" required>
         </div>
         <div class="form-group">
           <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" name="password" autocomplete="current-password" value="tiger2026" required>
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter your password" required>
         </div>
         <button type="submit" class="btn btn-primary btn-block">
           <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Sign In to Dashboard
@@ -1085,8 +1081,8 @@
 
   <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/tiger-cms.js?v=20261228d"></script>
-  <script src="assets/js/admin.js?v=20261228d"></script>
+  <script src="assets/js/tiger-cms.js?v=20261228e"></script>
+  <script src="assets/js/admin.js?v=20261228e"></script>
   <script>
     document.getElementById("jumpInquiriesBtn").addEventListener("click", function () {
       var btn = document.querySelector('.nav-btn[data-nav="inquiries"]');
